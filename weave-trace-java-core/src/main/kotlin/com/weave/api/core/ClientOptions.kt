@@ -377,21 +377,20 @@ private constructor(
          *
          * See this table for the available options:
          *
-         * |Setter    |System property      |Environment variable  |Required|Default value             |
-         * |----------|---------------------|----------------------|--------|--------------------------|
-         * |`username`|`weavetrace.username`|`USERNAME`            |true    |-                         |
-         * |`password`|`weavetrace.password`|`PASSWORD`            |true    |-                         |
-         * |`baseUrl` |`weavetrace.baseUrl` |`WEAVE_TRACE_BASE_URL`|true    |`"https://trace.wandb.ai"`|
+         * |Setter    |System property           |Environment variable  |Required|Default value             |
+         * |----------|--------------------------|----------------------|--------|--------------------------|
+         * |`username`|`weavetrace.wandbUsername`|`WANDB_USERNAME`      |true    |-                         |
+         * |`password`|`weavetrace.wandbApiKey`  |`WANDB_API_KEY`       |true    |-                         |
+         * |`baseUrl` |`weavetrace.baseUrl`      |`WEAVE_TRACE_BASE_URL`|true    |`"https://trace.wandb.ai"`|
          *
          * System properties take precedence over environment variables.
          */
         fun fromEnv() = apply {
             (System.getProperty("weavetrace.baseUrl") ?: System.getenv("WEAVE_TRACE_BASE_URL"))
                 ?.let { baseUrl(it) }
-            (System.getProperty("weavetrace.username") ?: System.getenv("USERNAME"))?.let {
-                username(it)
-            }
-            (System.getProperty("weavetrace.password") ?: System.getenv("PASSWORD"))?.let {
+            (System.getProperty("weavetrace.wandbUsername") ?: System.getenv("WANDB_USERNAME"))
+                ?.let { username(it) }
+            (System.getProperty("weavetrace.wandbApiKey") ?: System.getenv("WANDB_API_KEY"))?.let {
                 password(it)
             }
         }

@@ -41,8 +41,8 @@ import com.weave.api.models.objects.ObjectCreateParams;
 import com.weave.api.models.objects.ObjectCreateResponse;
 import java.util.Map;
 
-// Configures using the `weavetrace.username`, `weavetrace.password` and `weavetrace.baseUrl` system properties
-// Or configures using the `USERNAME`, `PASSWORD` and `WEAVE_TRACE_BASE_URL` environment variables
+// Configures using the `weavetrace.wandbUsername`, `weavetrace.wandbApiKey` and `weavetrace.baseUrl` system properties
+// Or configures using the `WANDB_USERNAME`, `WANDB_API_KEY` and `WEAVE_TRACE_BASE_URL` environment variables
 WeaveTraceClient client = WeaveTraceOkHttpClient.fromEnv();
 
 ObjectCreateParams params = ObjectCreateParams.builder()
@@ -63,8 +63,8 @@ Configure the client using system properties or environment variables:
 import com.weave.api.client.WeaveTraceClient;
 import com.weave.api.client.okhttp.WeaveTraceOkHttpClient;
 
-// Configures using the `weavetrace.username`, `weavetrace.password` and `weavetrace.baseUrl` system properties
-// Or configures using the `USERNAME`, `PASSWORD` and `WEAVE_TRACE_BASE_URL` environment variables
+// Configures using the `weavetrace.wandbUsername`, `weavetrace.wandbApiKey` and `weavetrace.baseUrl` system properties
+// Or configures using the `WANDB_USERNAME`, `WANDB_API_KEY` and `WEAVE_TRACE_BASE_URL` environment variables
 WeaveTraceClient client = WeaveTraceOkHttpClient.fromEnv();
 ```
 
@@ -87,8 +87,8 @@ import com.weave.api.client.WeaveTraceClient;
 import com.weave.api.client.okhttp.WeaveTraceOkHttpClient;
 
 WeaveTraceClient client = WeaveTraceOkHttpClient.builder()
-    // Configures using the `weavetrace.username`, `weavetrace.password` and `weavetrace.baseUrl` system properties
-    // Or configures using the `USERNAME`, `PASSWORD` and `WEAVE_TRACE_BASE_URL` environment variables
+    // Configures using the `weavetrace.wandbUsername`, `weavetrace.wandbApiKey` and `weavetrace.baseUrl` system properties
+    // Or configures using the `WANDB_USERNAME`, `WANDB_API_KEY` and `WEAVE_TRACE_BASE_URL` environment variables
     .fromEnv()
     .username("My Username")
     .build();
@@ -96,11 +96,11 @@ WeaveTraceClient client = WeaveTraceOkHttpClient.builder()
 
 See this table for the available options:
 
-| Setter     | System property       | Environment variable   | Required | Default value              |
-| ---------- | --------------------- | ---------------------- | -------- | -------------------------- |
-| `username` | `weavetrace.username` | `USERNAME`             | true     | -                          |
-| `password` | `weavetrace.password` | `PASSWORD`             | true     | -                          |
-| `baseUrl`  | `weavetrace.baseUrl`  | `WEAVE_TRACE_BASE_URL` | true     | `"https://trace.wandb.ai"` |
+| Setter     | System property            | Environment variable   | Required | Default value              |
+| ---------- | -------------------------- | ---------------------- | -------- | -------------------------- |
+| `username` | `weavetrace.wandbUsername` | `WANDB_USERNAME`       | true     | -                          |
+| `password` | `weavetrace.wandbApiKey`   | `WANDB_API_KEY`        | true     | -                          |
+| `baseUrl`  | `weavetrace.baseUrl`       | `WEAVE_TRACE_BASE_URL` | true     | `"https://trace.wandb.ai"` |
 
 System properties take precedence over environment variables.
 
@@ -150,8 +150,8 @@ import com.weave.api.models.objects.ObjectCreateResponse;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-// Configures using the `weavetrace.username`, `weavetrace.password` and `weavetrace.baseUrl` system properties
-// Or configures using the `USERNAME`, `PASSWORD` and `WEAVE_TRACE_BASE_URL` environment variables
+// Configures using the `weavetrace.wandbUsername`, `weavetrace.wandbApiKey` and `weavetrace.baseUrl` system properties
+// Or configures using the `WANDB_USERNAME`, `WANDB_API_KEY` and `WEAVE_TRACE_BASE_URL` environment variables
 WeaveTraceClient client = WeaveTraceOkHttpClient.fromEnv();
 
 ObjectCreateParams params = ObjectCreateParams.builder()
@@ -175,8 +175,8 @@ import com.weave.api.models.objects.ObjectCreateResponse;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-// Configures using the `weavetrace.username`, `weavetrace.password` and `weavetrace.baseUrl` system properties
-// Or configures using the `USERNAME`, `PASSWORD` and `WEAVE_TRACE_BASE_URL` environment variables
+// Configures using the `weavetrace.wandbUsername`, `weavetrace.wandbApiKey` and `weavetrace.baseUrl` system properties
+// Or configures using the `WANDB_USERNAME`, `WANDB_API_KEY` and `WEAVE_TRACE_BASE_URL` environment variables
 WeaveTraceClientAsync client = WeaveTraceOkHttpClientAsync.fromEnv();
 
 ObjectCreateParams params = ObjectCreateParams.builder()
