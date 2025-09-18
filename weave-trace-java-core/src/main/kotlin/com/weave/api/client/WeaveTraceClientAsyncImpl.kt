@@ -24,8 +24,6 @@ import com.weave.api.services.async.ServiceServiceAsync
 import com.weave.api.services.async.ServiceServiceAsyncImpl
 import com.weave.api.services.async.TableServiceAsync
 import com.weave.api.services.async.TableServiceAsyncImpl
-import com.weave.api.services.async.ThreadServiceAsync
-import com.weave.api.services.async.ThreadServiceAsyncImpl
 import java.util.function.Consumer
 
 class WeaveTraceClientAsyncImpl(private val clientOptions: ClientOptions) : WeaveTraceClientAsync {
@@ -75,10 +73,6 @@ class WeaveTraceClientAsyncImpl(private val clientOptions: ClientOptions) : Weav
         CompletionServiceAsyncImpl(clientOptionsWithUserAgent)
     }
 
-    private val threads: ThreadServiceAsync by lazy {
-        ThreadServiceAsyncImpl(clientOptionsWithUserAgent)
-    }
-
     override fun sync(): WeaveTraceClient = sync
 
     override fun withRawResponse(): WeaveTraceClientAsync.WithRawResponse = withRawResponse
@@ -105,8 +99,6 @@ class WeaveTraceClientAsyncImpl(private val clientOptions: ClientOptions) : Weav
     override fun otel(): OtelServiceAsync = otel
 
     override fun completions(): CompletionServiceAsync = completions
-
-    override fun threads(): ThreadServiceAsync = threads
 
     override fun close() = clientOptions.close()
 
@@ -153,10 +145,6 @@ class WeaveTraceClientAsyncImpl(private val clientOptions: ClientOptions) : Weav
             CompletionServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
-        private val threads: ThreadServiceAsync.WithRawResponse by lazy {
-            ThreadServiceAsyncImpl.WithRawResponseImpl(clientOptions)
-        }
-
         override fun withOptions(
             modifier: Consumer<ClientOptions.Builder>
         ): WeaveTraceClientAsync.WithRawResponse =
@@ -183,7 +171,5 @@ class WeaveTraceClientAsyncImpl(private val clientOptions: ClientOptions) : Weav
         override fun otel(): OtelServiceAsync.WithRawResponse = otel
 
         override fun completions(): CompletionServiceAsync.WithRawResponse = completions
-
-        override fun threads(): ThreadServiceAsync.WithRawResponse = threads
     }
 }

@@ -6,11 +6,8 @@ import com.google.errorprone.annotations.MustBeClosed
 import com.weave.api.core.ClientOptions
 import com.weave.api.core.RequestOptions
 import com.weave.api.core.http.HttpResponseFor
-import com.weave.api.core.http.StreamResponse
 import com.weave.api.models.completions.CompletionCreateParams
 import com.weave.api.models.completions.CompletionCreateResponse
-import com.weave.api.models.completions.CompletionCreateStreamParams
-import com.weave.api.models.completions.CompletionCreateStreamResponse
 import java.util.function.Consumer
 
 interface CompletionService {
@@ -36,20 +33,6 @@ interface CompletionService {
         params: CompletionCreateParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletionCreateResponse
-
-    /** Completions Create Stream */
-    @MustBeClosed
-    fun createStreamStreaming(
-        params: CompletionCreateStreamParams
-    ): StreamResponse<List<CompletionCreateStreamResponse>> =
-        createStreamStreaming(params, RequestOptions.none())
-
-    /** @see createStreamStreaming */
-    @MustBeClosed
-    fun createStreamStreaming(
-        params: CompletionCreateStreamParams,
-        requestOptions: RequestOptions = RequestOptions.none(),
-    ): StreamResponse<List<CompletionCreateStreamResponse>>
 
     /** A view of [CompletionService] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -77,22 +60,5 @@ interface CompletionService {
             params: CompletionCreateParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): HttpResponseFor<CompletionCreateResponse>
-
-        /**
-         * Returns a raw HTTP response for `post /completions/create_stream`, but is otherwise the
-         * same as [CompletionService.createStreamStreaming].
-         */
-        @MustBeClosed
-        fun createStreamStreaming(
-            params: CompletionCreateStreamParams
-        ): HttpResponseFor<StreamResponse<List<CompletionCreateStreamResponse>>> =
-            createStreamStreaming(params, RequestOptions.none())
-
-        /** @see createStreamStreaming */
-        @MustBeClosed
-        fun createStreamStreaming(
-            params: CompletionCreateStreamParams,
-            requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponseFor<StreamResponse<List<CompletionCreateStreamResponse>>>
     }
 }

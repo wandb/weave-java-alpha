@@ -13,7 +13,6 @@ import com.weave.api.services.async.OtelServiceAsync
 import com.weave.api.services.async.RefServiceAsync
 import com.weave.api.services.async.ServiceServiceAsync
 import com.weave.api.services.async.TableServiceAsync
-import com.weave.api.services.async.ThreadServiceAsync
 import java.util.function.Consumer
 
 /**
@@ -72,8 +71,6 @@ interface WeaveTraceClientAsync {
 
     fun completions(): CompletionServiceAsync
 
-    fun threads(): ThreadServiceAsync
-
     /**
      * Closes this client, relinquishing any underlying resources.
      *
@@ -120,7 +117,5 @@ interface WeaveTraceClientAsync {
         fun otel(): OtelServiceAsync.WithRawResponse
 
         fun completions(): CompletionServiceAsync.WithRawResponse
-
-        fun threads(): ThreadServiceAsync.WithRawResponse
     }
 }

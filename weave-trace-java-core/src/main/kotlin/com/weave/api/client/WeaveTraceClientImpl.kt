@@ -24,8 +24,6 @@ import com.weave.api.services.blocking.ServiceService
 import com.weave.api.services.blocking.ServiceServiceImpl
 import com.weave.api.services.blocking.TableService
 import com.weave.api.services.blocking.TableServiceImpl
-import com.weave.api.services.blocking.ThreadService
-import com.weave.api.services.blocking.ThreadServiceImpl
 import java.util.function.Consumer
 
 class WeaveTraceClientImpl(private val clientOptions: ClientOptions) : WeaveTraceClient {
@@ -69,8 +67,6 @@ class WeaveTraceClientImpl(private val clientOptions: ClientOptions) : WeaveTrac
         CompletionServiceImpl(clientOptionsWithUserAgent)
     }
 
-    private val threads: ThreadService by lazy { ThreadServiceImpl(clientOptionsWithUserAgent) }
-
     override fun async(): WeaveTraceClientAsync = async
 
     override fun withRawResponse(): WeaveTraceClient.WithRawResponse = withRawResponse
@@ -97,8 +93,6 @@ class WeaveTraceClientImpl(private val clientOptions: ClientOptions) : WeaveTrac
     override fun otel(): OtelService = otel
 
     override fun completions(): CompletionService = completions
-
-    override fun threads(): ThreadService = threads
 
     override fun close() = clientOptions.close()
 
@@ -145,10 +139,6 @@ class WeaveTraceClientImpl(private val clientOptions: ClientOptions) : WeaveTrac
             CompletionServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
-        private val threads: ThreadService.WithRawResponse by lazy {
-            ThreadServiceImpl.WithRawResponseImpl(clientOptions)
-        }
-
         override fun withOptions(
             modifier: Consumer<ClientOptions.Builder>
         ): WeaveTraceClient.WithRawResponse =
@@ -175,7 +165,5 @@ class WeaveTraceClientImpl(private val clientOptions: ClientOptions) : WeaveTrac
         override fun otel(): OtelService.WithRawResponse = otel
 
         override fun completions(): CompletionService.WithRawResponse = completions
-
-        override fun threads(): ThreadService.WithRawResponse = threads
     }
 }

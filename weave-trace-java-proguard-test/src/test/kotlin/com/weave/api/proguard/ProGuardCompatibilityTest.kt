@@ -60,7 +60,6 @@ internal class ProGuardCompatibilityTest {
         assertThat(client.feedback()).isNotNull()
         assertThat(client.otel()).isNotNull()
         assertThat(client.completions()).isNotNull()
-        assertThat(client.threads()).isNotNull()
     }
 
     @Test

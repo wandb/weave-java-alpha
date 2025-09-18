@@ -1,4 +1,4 @@
-configured_endpoints: 32
-openapi_spec_url: https://storage.googleapis.com/stainless-sdk-openapi-specs/weights-biases%2Fweave-80224ee963e77f530bcb1b07843898cdb97b82f268638a4780220e927de30bbb.yml
-openapi_spec_hash: cc49837dbc8e9748bd7161114e9c83e4
-config_hash: 3cb5db79fe8608caece6bb336e8d9a3b
+configured_endpoints: 30
+openapi_spec_url: https://storage.googleapis.com/stainless-sdk-openapi-specs/weights-biases%2Fweave-87fec2b7a9d189787388d9d50c9bb0e2984827a9b5f2b00293a532946154a848.yml
+openapi_spec_hash: 1e4278c0fc05139fe7cc89965e9638f0
+config_hash: 02b8e9de781cab27d3ae28c9768e703f

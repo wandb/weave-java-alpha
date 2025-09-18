@@ -13,7 +13,6 @@ import com.weave.api.services.blocking.OtelService
 import com.weave.api.services.blocking.RefService
 import com.weave.api.services.blocking.ServiceService
 import com.weave.api.services.blocking.TableService
-import com.weave.api.services.blocking.ThreadService
 import java.util.function.Consumer
 
 /**
@@ -72,8 +71,6 @@ interface WeaveTraceClient {
 
     fun completions(): CompletionService
 
-    fun threads(): ThreadService
-
     /**
      * Closes this client, relinquishing any underlying resources.
      *
@@ -116,7 +113,5 @@ interface WeaveTraceClient {
         fun otel(): OtelService.WithRawResponse
 
         fun completions(): CompletionService.WithRawResponse
-
-        fun threads(): ThreadService.WithRawResponse
     }
 }
