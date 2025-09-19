@@ -334,7 +334,10 @@ class CallServiceAsyncImpl internal constructor(private val clientOptions: Clien
                             .let { streamQueryStreamingHandler.handle(it) }
                             .let { streamResponse ->
                                 if (requestOptions.responseValidation!!) {
-                                    streamResponse.map { it.forEach { it.validate() } }
+                                    streamResponse.map {
+                                        it.forEach { it.validate() }
+                                        it
+                                    }
                                 } else {
                                     streamResponse
                                 }

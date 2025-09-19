@@ -298,7 +298,10 @@ class CallServiceImpl internal constructor(private val clientOptions: ClientOpti
                     .let { streamQueryStreamingHandler.handle(it) }
                     .let { streamResponse ->
                         if (requestOptions.responseValidation!!) {
-                            streamResponse.map { it.forEach { it.validate() } }
+                            streamResponse.map {
+                                it.forEach { it.validate() }
+                                it
+                            }
                         } else {
                             streamResponse
                         }
