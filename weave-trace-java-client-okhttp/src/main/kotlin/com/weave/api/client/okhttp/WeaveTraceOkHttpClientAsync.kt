@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.json.JsonMapper
 import com.weave.api.client.WeaveTraceClientAsync
 import com.weave.api.client.WeaveTraceClientAsyncImpl
 import com.weave.api.core.ClientOptions
+import com.weave.api.core.Sleeper
 import com.weave.api.core.Timeout
 import com.weave.api.core.http.AsyncStreamResponse
 import com.weave.api.core.http.Headers
@@ -132,6 +133,17 @@ class WeaveTraceOkHttpClientAsync private constructor() {
         fun streamHandlerExecutor(streamHandlerExecutor: Executor) = apply {
             clientOptions.streamHandlerExecutor(streamHandlerExecutor)
         }
+
+        /**
+         * The interface to use for delaying execution, like during retries.
+         *
+         * This is primarily useful for using fake delays in tests.
+         *
+         * Defaults to real execution delays.
+         *
+         * This class takes ownership of the sleeper and closes it when closed.
+         */
+        fun sleeper(sleeper: Sleeper) = apply { clientOptions.sleeper(sleeper) }
 
         /**
          * The clock to use for operations that require timing, like retries.
