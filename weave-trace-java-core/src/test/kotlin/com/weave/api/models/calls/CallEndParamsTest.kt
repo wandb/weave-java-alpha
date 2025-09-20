@@ -21,7 +21,7 @@ internal class CallEndParamsTest {
                         CallEndParams.End.Summary.builder()
                             .statusCounts(
                                 CallEndParams.End.Summary.StatusCounts.builder()
-                                    .putAdditionalProperty("foo", JsonValue.from(0))
+                                    .putAdditionalProperty("success", JsonValue.from(0))
                                     .build()
                             )
                             .usage(
@@ -63,7 +63,7 @@ internal class CallEndParamsTest {
                             CallEndParams.End.Summary.builder()
                                 .statusCounts(
                                     CallEndParams.End.Summary.StatusCounts.builder()
-                                        .putAdditionalProperty("foo", JsonValue.from(0))
+                                        .putAdditionalProperty("success", JsonValue.from(0))
                                         .build()
                                 )
                                 .usage(
@@ -103,7 +103,7 @@ internal class CallEndParamsTest {
                         CallEndParams.End.Summary.builder()
                             .statusCounts(
                                 CallEndParams.End.Summary.StatusCounts.builder()
-                                    .putAdditionalProperty("foo", JsonValue.from(0))
+                                    .putAdditionalProperty("success", JsonValue.from(0))
                                     .build()
                             )
                             .usage(
