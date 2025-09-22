@@ -11,15 +11,27 @@ internal class GtOperationTest {
 
     @Test
     fun create() {
-        val gtOperation = GtOperation.builder().gt(listOf()).build()
+        val gtOperation =
+            GtOperation.builder()
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .build()
 
-        assertThat(gtOperation.gt()).containsExactly()
+        assertThat(gtOperation.gt())
+            .containsExactly(
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build()),
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build()),
+            )
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
-        val gtOperation = GtOperation.builder().gt(listOf()).build()
+        val gtOperation =
+            GtOperation.builder()
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val roundtrippedGtOperation =
             jsonMapper.readValue(

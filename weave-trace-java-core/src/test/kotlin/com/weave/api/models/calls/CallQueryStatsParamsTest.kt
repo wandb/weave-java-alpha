@@ -3,6 +3,7 @@
 package com.weave.api.models.calls
 
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -34,7 +35,11 @@ internal class CallQueryStatsParamsTest {
             .limit(0L)
             .query(
                 CallQueryStatsParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
             .build()
@@ -66,7 +71,11 @@ internal class CallQueryStatsParamsTest {
                 .limit(0L)
                 .query(
                     CallQueryStatsParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .build()
@@ -97,7 +106,11 @@ internal class CallQueryStatsParamsTest {
         assertThat(body.query())
             .contains(
                 CallQueryStatsParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
     }

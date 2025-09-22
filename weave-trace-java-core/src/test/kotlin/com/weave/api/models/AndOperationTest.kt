@@ -11,15 +11,24 @@ internal class AndOperationTest {
 
     @Test
     fun create() {
-        val andOperation = AndOperation.builder().and(listOf()).build()
+        val andOperation =
+            AndOperation.builder()
+                .addAnd(LiteralOperation.builder().literal("string").build())
+                .build()
 
-        assertThat(andOperation.and()).containsExactly()
+        assertThat(andOperation.and())
+            .containsExactly(
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build())
+            )
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
-        val andOperation = AndOperation.builder().and(listOf()).build()
+        val andOperation =
+            AndOperation.builder()
+                .addAnd(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val roundtrippedAndOperation =
             jsonMapper.readValue(

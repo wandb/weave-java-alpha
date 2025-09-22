@@ -3,6 +3,7 @@
 package com.weave.api.models.costs
 
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -29,7 +30,11 @@ internal class CostQueryParamsTest {
             .offset(0L)
             .query(
                 CostQueryParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
             .addSortBy(
@@ -62,7 +67,11 @@ internal class CostQueryParamsTest {
                 .offset(0L)
                 .query(
                     CostQueryParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .addSortBy(
@@ -92,7 +101,11 @@ internal class CostQueryParamsTest {
         assertThat(body.query())
             .contains(
                 CostQueryParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
         assertThat(body.sortBy().getOrNull())

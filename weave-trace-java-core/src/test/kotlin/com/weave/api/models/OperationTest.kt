@@ -134,7 +134,10 @@ internal class OperationTest {
 
     @Test
     fun ofAnd() {
-        val and = AndOperation.builder().and(listOf()).build()
+        val and =
+            AndOperation.builder()
+                .addAnd(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofAnd(and)
 
@@ -154,7 +157,12 @@ internal class OperationTest {
     @Test
     fun ofAndRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofAnd(AndOperation.builder().and(listOf()).build())
+        val operation =
+            Operation.ofAnd(
+                AndOperation.builder()
+                    .addAnd(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(
@@ -167,7 +175,10 @@ internal class OperationTest {
 
     @Test
     fun ofOr() {
-        val or = OrOperation.builder().or(listOf()).build()
+        val or =
+            OrOperation.builder()
+                .addOr(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofOr(or)
 
@@ -187,7 +198,12 @@ internal class OperationTest {
     @Test
     fun ofOrRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofOr(OrOperation.builder().or(listOf()).build())
+        val operation =
+            Operation.ofOr(
+                OrOperation.builder()
+                    .addOr(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(
@@ -200,7 +216,10 @@ internal class OperationTest {
 
     @Test
     fun ofNot() {
-        val not = NotOperation.builder().not(listOf()).build()
+        val not =
+            NotOperation.builder()
+                .addNot(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofNot(not)
 
@@ -220,7 +239,12 @@ internal class OperationTest {
     @Test
     fun ofNotRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofNot(NotOperation.builder().not(listOf()).build())
+        val operation =
+            Operation.ofNot(
+                NotOperation.builder()
+                    .addNot(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(
@@ -233,7 +257,11 @@ internal class OperationTest {
 
     @Test
     fun ofEq() {
-        val eq = EqOperation.builder().eq(listOf()).build()
+        val eq =
+            EqOperation.builder()
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofEq(eq)
 
@@ -253,7 +281,13 @@ internal class OperationTest {
     @Test
     fun ofEqRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofEq(EqOperation.builder().eq(listOf()).build())
+        val operation =
+            Operation.ofEq(
+                EqOperation.builder()
+                    .addEq(LiteralOperation.builder().literal("string").build())
+                    .addEq(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(
@@ -266,7 +300,11 @@ internal class OperationTest {
 
     @Test
     fun ofGt() {
-        val gt = GtOperation.builder().gt(listOf()).build()
+        val gt =
+            GtOperation.builder()
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofGt(gt)
 
@@ -286,7 +324,13 @@ internal class OperationTest {
     @Test
     fun ofGtRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofGt(GtOperation.builder().gt(listOf()).build())
+        val operation =
+            Operation.ofGt(
+                GtOperation.builder()
+                    .addGt(LiteralOperation.builder().literal("string").build())
+                    .addGt(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(
@@ -299,7 +343,11 @@ internal class OperationTest {
 
     @Test
     fun ofGte() {
-        val gte = GteOperation.builder().gte(listOf()).build()
+        val gte =
+            GteOperation.builder()
+                .addGte(LiteralOperation.builder().literal("string").build())
+                .addGte(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofGte(gte)
 
@@ -319,7 +367,13 @@ internal class OperationTest {
     @Test
     fun ofGteRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofGte(GteOperation.builder().gte(listOf()).build())
+        val operation =
+            Operation.ofGte(
+                GteOperation.builder()
+                    .addGte(LiteralOperation.builder().literal("string").build())
+                    .addGte(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(
@@ -332,7 +386,11 @@ internal class OperationTest {
 
     @Test
     fun ofInOperation() {
-        val inOperation = InOperation.builder().in_(listOf()).build()
+        val inOperation =
+            InOperation.builder()
+                .addIn(LiteralOperation.builder().literal("string").build())
+                .addIn(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val operation = Operation.ofInOperation(inOperation)
 
@@ -352,7 +410,13 @@ internal class OperationTest {
     @Test
     fun ofInOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val operation = Operation.ofInOperation(InOperation.builder().in_(listOf()).build())
+        val operation =
+            Operation.ofInOperation(
+                InOperation.builder()
+                    .addIn(LiteralOperation.builder().literal("string").build())
+                    .addIn(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedOperation =
             jsonMapper.readValue(

@@ -16,7 +16,10 @@ internal class ExprTest {
 
     @Test
     fun ofAndOperation() {
-        val andOperation = AndOperation.builder().and(listOf()).build()
+        val andOperation =
+            AndOperation.builder()
+                .addAnd(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofAndOperation(andOperation)
 
@@ -33,7 +36,12 @@ internal class ExprTest {
     @Test
     fun ofAndOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofAndOperation(AndOperation.builder().and(listOf()).build())
+        val expr =
+            Expr.ofAndOperation(
+                AndOperation.builder()
+                    .addAnd(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())
@@ -43,7 +51,10 @@ internal class ExprTest {
 
     @Test
     fun ofOrOperation() {
-        val orOperation = OrOperation.builder().or(listOf()).build()
+        val orOperation =
+            OrOperation.builder()
+                .addOr(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofOrOperation(orOperation)
 
@@ -60,7 +71,12 @@ internal class ExprTest {
     @Test
     fun ofOrOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofOrOperation(OrOperation.builder().or(listOf()).build())
+        val expr =
+            Expr.ofOrOperation(
+                OrOperation.builder()
+                    .addOr(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())
@@ -70,7 +86,10 @@ internal class ExprTest {
 
     @Test
     fun ofNotOperation() {
-        val notOperation = NotOperation.builder().not(listOf()).build()
+        val notOperation =
+            NotOperation.builder()
+                .addNot(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofNotOperation(notOperation)
 
@@ -87,7 +106,12 @@ internal class ExprTest {
     @Test
     fun ofNotOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofNotOperation(NotOperation.builder().not(listOf()).build())
+        val expr =
+            Expr.ofNotOperation(
+                NotOperation.builder()
+                    .addNot(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())
@@ -97,7 +121,11 @@ internal class ExprTest {
 
     @Test
     fun ofEqOperation() {
-        val eqOperation = EqOperation.builder().eq(listOf()).build()
+        val eqOperation =
+            EqOperation.builder()
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofEqOperation(eqOperation)
 
@@ -114,7 +142,13 @@ internal class ExprTest {
     @Test
     fun ofEqOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofEqOperation(EqOperation.builder().eq(listOf()).build())
+        val expr =
+            Expr.ofEqOperation(
+                EqOperation.builder()
+                    .addEq(LiteralOperation.builder().literal("string").build())
+                    .addEq(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())
@@ -124,7 +158,11 @@ internal class ExprTest {
 
     @Test
     fun ofGtOperation() {
-        val gtOperation = GtOperation.builder().gt(listOf()).build()
+        val gtOperation =
+            GtOperation.builder()
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .addGt(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofGtOperation(gtOperation)
 
@@ -141,7 +179,13 @@ internal class ExprTest {
     @Test
     fun ofGtOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofGtOperation(GtOperation.builder().gt(listOf()).build())
+        val expr =
+            Expr.ofGtOperation(
+                GtOperation.builder()
+                    .addGt(LiteralOperation.builder().literal("string").build())
+                    .addGt(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())
@@ -151,7 +195,11 @@ internal class ExprTest {
 
     @Test
     fun ofGteOperation() {
-        val gteOperation = GteOperation.builder().gte(listOf()).build()
+        val gteOperation =
+            GteOperation.builder()
+                .addGte(LiteralOperation.builder().literal("string").build())
+                .addGte(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofGteOperation(gteOperation)
 
@@ -168,7 +216,13 @@ internal class ExprTest {
     @Test
     fun ofGteOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofGteOperation(GteOperation.builder().gte(listOf()).build())
+        val expr =
+            Expr.ofGteOperation(
+                GteOperation.builder()
+                    .addGte(LiteralOperation.builder().literal("string").build())
+                    .addGte(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())
@@ -178,7 +232,11 @@ internal class ExprTest {
 
     @Test
     fun ofInOperation() {
-        val inOperation = InOperation.builder().in_(listOf()).build()
+        val inOperation =
+            InOperation.builder()
+                .addIn(LiteralOperation.builder().literal("string").build())
+                .addIn(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val expr = Expr.ofInOperation(inOperation)
 
@@ -195,7 +253,13 @@ internal class ExprTest {
     @Test
     fun ofInOperationRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofInOperation(InOperation.builder().in_(listOf()).build())
+        val expr =
+            Expr.ofInOperation(
+                InOperation.builder()
+                    .addIn(LiteralOperation.builder().literal("string").build())
+                    .addIn(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())

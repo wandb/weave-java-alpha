@@ -6,6 +6,7 @@ import com.weave.api.TestServerExtension
 import com.weave.api.client.okhttp.WeaveTraceOkHttpClient
 import com.weave.api.core.JsonValue
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import com.weave.api.models.calls.CallDeleteParams
 import com.weave.api.models.calls.CallEndParams
 import com.weave.api.models.calls.CallQueryStatsParams
@@ -156,7 +157,11 @@ internal class CallServiceTest {
                     .limit(0L)
                     .query(
                         CallQueryStatsParams.Query.builder()
-                            .expr(AndOperation.builder().and(listOf()).build())
+                            .expr(
+                                AndOperation.builder()
+                                    .addAnd(LiteralOperation.builder().literal("string").build())
+                                    .build()
+                            )
                             .build()
                     )
                     .build()
@@ -276,7 +281,11 @@ internal class CallServiceTest {
                     .offset(0L)
                     .query(
                         CallStreamQueryParams.Query.builder()
-                            .expr(AndOperation.builder().and(listOf()).build())
+                            .expr(
+                                AndOperation.builder()
+                                    .addAnd(LiteralOperation.builder().literal("string").build())
+                                    .build()
+                            )
                             .build()
                     )
                     .returnExpandedColumnValues(true)

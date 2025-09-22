@@ -6,6 +6,7 @@ import com.weave.api.TestServerExtension
 import com.weave.api.client.okhttp.WeaveTraceOkHttpClientAsync
 import com.weave.api.core.JsonValue
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import com.weave.api.models.costs.CostCreateParams
 import com.weave.api.models.costs.CostPurgeParams
 import com.weave.api.models.costs.CostQueryParams
@@ -71,7 +72,11 @@ internal class CostServiceAsyncTest {
                     .projectId("entity/project")
                     .query(
                         CostPurgeParams.Query.builder()
-                            .expr(AndOperation.builder().and(listOf()).build())
+                            .expr(
+                                AndOperation.builder()
+                                    .addAnd(LiteralOperation.builder().literal("string").build())
+                                    .build()
+                            )
                             .build()
                     )
                     .build()
@@ -111,7 +116,11 @@ internal class CostServiceAsyncTest {
                     .offset(0L)
                     .query(
                         CostQueryParams.Query.builder()
-                            .expr(AndOperation.builder().and(listOf()).build())
+                            .expr(
+                                AndOperation.builder()
+                                    .addAnd(LiteralOperation.builder().literal("string").build())
+                                    .build()
+                            )
                             .build()
                     )
                     .addSortBy(

@@ -11,15 +11,24 @@ internal class OrOperationTest {
 
     @Test
     fun create() {
-        val orOperation = OrOperation.builder().or(listOf()).build()
+        val orOperation =
+            OrOperation.builder()
+                .addOr(LiteralOperation.builder().literal("string").build())
+                .build()
 
-        assertThat(orOperation.or()).containsExactly()
+        assertThat(orOperation.or())
+            .containsExactly(
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build())
+            )
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
-        val orOperation = OrOperation.builder().or(listOf()).build()
+        val orOperation =
+            OrOperation.builder()
+                .addOr(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val roundtrippedOrOperation =
             jsonMapper.readValue(

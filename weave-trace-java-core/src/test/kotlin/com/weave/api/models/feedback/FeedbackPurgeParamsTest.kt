@@ -3,6 +3,7 @@
 package com.weave.api.models.feedback
 
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -14,7 +15,11 @@ internal class FeedbackPurgeParamsTest {
             .projectId("entity/project")
             .query(
                 FeedbackPurgeParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
             .build()
@@ -27,7 +32,11 @@ internal class FeedbackPurgeParamsTest {
                 .projectId("entity/project")
                 .query(
                     FeedbackPurgeParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .build()
@@ -38,7 +47,11 @@ internal class FeedbackPurgeParamsTest {
         assertThat(body.query())
             .isEqualTo(
                 FeedbackPurgeParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
     }

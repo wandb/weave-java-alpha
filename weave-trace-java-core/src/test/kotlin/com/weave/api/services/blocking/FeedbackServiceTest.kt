@@ -6,6 +6,7 @@ import com.weave.api.TestServerExtension
 import com.weave.api.client.okhttp.WeaveTraceOkHttpClient
 import com.weave.api.core.JsonValue
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import com.weave.api.models.feedback.FeedbackCreateParams
 import com.weave.api.models.feedback.FeedbackPurgeParams
 import com.weave.api.models.feedback.FeedbackQueryParams
@@ -66,7 +67,11 @@ internal class FeedbackServiceTest {
                     .projectId("entity/project")
                     .query(
                         FeedbackPurgeParams.Query.builder()
-                            .expr(AndOperation.builder().and(listOf()).build())
+                            .expr(
+                                AndOperation.builder()
+                                    .addAnd(LiteralOperation.builder().literal("string").build())
+                                    .build()
+                            )
                             .build()
                     )
                     .build()
@@ -94,7 +99,11 @@ internal class FeedbackServiceTest {
                     .offset(0L)
                     .query(
                         FeedbackQueryParams.Query.builder()
-                            .expr(AndOperation.builder().and(listOf()).build())
+                            .expr(
+                                AndOperation.builder()
+                                    .addAnd(LiteralOperation.builder().literal("string").build())
+                                    .build()
+                            )
                             .build()
                     )
                     .addSortBy(

@@ -3,6 +3,7 @@
 package com.weave.api.models.feedback
 
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -18,7 +19,11 @@ internal class FeedbackQueryParamsTest {
             .offset(0L)
             .query(
                 FeedbackQueryParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
             .addSortBy(
@@ -40,7 +45,11 @@ internal class FeedbackQueryParamsTest {
                 .offset(0L)
                 .query(
                     FeedbackQueryParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .addSortBy(
@@ -60,7 +69,11 @@ internal class FeedbackQueryParamsTest {
         assertThat(body.query())
             .contains(
                 FeedbackQueryParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
         assertThat(body.sortBy().getOrNull())

@@ -11,15 +11,24 @@ internal class NotOperationTest {
 
     @Test
     fun create() {
-        val notOperation = NotOperation.builder().not(listOf()).build()
+        val notOperation =
+            NotOperation.builder()
+                .addNot(LiteralOperation.builder().literal("string").build())
+                .build()
 
-        assertThat(notOperation.not()).containsExactly()
+        assertThat(notOperation.not())
+            .containsExactly(
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build())
+            )
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
-        val notOperation = NotOperation.builder().not(listOf()).build()
+        val notOperation =
+            NotOperation.builder()
+                .addNot(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val roundtrippedNotOperation =
             jsonMapper.readValue(

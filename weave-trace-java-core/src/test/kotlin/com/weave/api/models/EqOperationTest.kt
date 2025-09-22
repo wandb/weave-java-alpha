@@ -11,15 +11,27 @@ internal class EqOperationTest {
 
     @Test
     fun create() {
-        val eqOperation = EqOperation.builder().eq(listOf()).build()
+        val eqOperation =
+            EqOperation.builder()
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .build()
 
-        assertThat(eqOperation.eq()).containsExactly()
+        assertThat(eqOperation.eq())
+            .containsExactly(
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build()),
+                Operation.ofLiteral(LiteralOperation.builder().literal("string").build()),
+            )
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
-        val eqOperation = EqOperation.builder().eq(listOf()).build()
+        val eqOperation =
+            EqOperation.builder()
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .addEq(LiteralOperation.builder().literal("string").build())
+                .build()
 
         val roundtrippedEqOperation =
             jsonMapper.readValue(

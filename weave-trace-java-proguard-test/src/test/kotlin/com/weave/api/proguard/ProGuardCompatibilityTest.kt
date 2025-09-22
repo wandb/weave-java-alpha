@@ -7,6 +7,7 @@ import com.weave.api.client.okhttp.WeaveTraceOkHttpClient
 import com.weave.api.core.jsonMapper
 import com.weave.api.models.AndOperation
 import com.weave.api.models.Expr
+import com.weave.api.models.LiteralOperation
 import com.weave.api.models.objects.ObjectCreateResponse
 import kotlin.reflect.full.memberFunctions
 import kotlin.reflect.jvm.javaMethod
@@ -79,7 +80,12 @@ internal class ProGuardCompatibilityTest {
     @Test
     fun exprRoundtrip() {
         val jsonMapper = jsonMapper()
-        val expr = Expr.ofAndOperation(AndOperation.builder().and(listOf()).build())
+        val expr =
+            Expr.ofAndOperation(
+                AndOperation.builder()
+                    .addAnd(LiteralOperation.builder().literal("string").build())
+                    .build()
+            )
 
         val roundtrippedExpr =
             jsonMapper.readValue(jsonMapper.writeValueAsString(expr), jacksonTypeRef<Expr>())

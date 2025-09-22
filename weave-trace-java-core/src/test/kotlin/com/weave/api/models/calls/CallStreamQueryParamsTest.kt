@@ -4,6 +4,7 @@ package com.weave.api.models.calls
 
 import com.weave.api.core.http.Headers
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -41,7 +42,11 @@ internal class CallStreamQueryParamsTest {
             .offset(0L)
             .query(
                 CallStreamQueryParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
             .returnExpandedColumnValues(true)
@@ -86,7 +91,11 @@ internal class CallStreamQueryParamsTest {
                 .offset(0L)
                 .query(
                     CallStreamQueryParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .returnExpandedColumnValues(true)
@@ -144,7 +153,11 @@ internal class CallStreamQueryParamsTest {
                 .offset(0L)
                 .query(
                     CallStreamQueryParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .returnExpandedColumnValues(true)
@@ -187,7 +200,11 @@ internal class CallStreamQueryParamsTest {
         assertThat(body.query())
             .contains(
                 CallStreamQueryParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
         assertThat(body.returnExpandedColumnValues()).contains(true)

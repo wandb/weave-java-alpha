@@ -3,6 +3,7 @@
 package com.weave.api.models.costs
 
 import com.weave.api.models.AndOperation
+import com.weave.api.models.LiteralOperation
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -14,7 +15,11 @@ internal class CostPurgeParamsTest {
             .projectId("entity/project")
             .query(
                 CostPurgeParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
             .build()
@@ -27,7 +32,11 @@ internal class CostPurgeParamsTest {
                 .projectId("entity/project")
                 .query(
                     CostPurgeParams.Query.builder()
-                        .expr(AndOperation.builder().and(listOf()).build())
+                        .expr(
+                            AndOperation.builder()
+                                .addAnd(LiteralOperation.builder().literal("string").build())
+                                .build()
+                        )
                         .build()
                 )
                 .build()
@@ -38,7 +47,11 @@ internal class CostPurgeParamsTest {
         assertThat(body.query())
             .isEqualTo(
                 CostPurgeParams.Query.builder()
-                    .expr(AndOperation.builder().and(listOf()).build())
+                    .expr(
+                        AndOperation.builder()
+                            .addAnd(LiteralOperation.builder().literal("string").build())
+                            .build()
+                    )
                     .build()
             )
     }
