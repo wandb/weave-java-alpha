@@ -12,9 +12,10 @@ import java.util.Collections
 import java.util.Objects
 
 class CostPurgeResponse
-private constructor(private val additionalProperties: MutableMap<String, JsonValue>) {
-
-    @JsonCreator private constructor() : this(mutableMapOf())
+@JsonCreator
+constructor(
+    private val additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+) {
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Wrapper script to run Gradle with Java 21
+
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+exec ./gradlew "$@"
